@@ -21,6 +21,8 @@ export interface Tool {
 	>;
 	url: string;
 	popular?: boolean;
+	// 外链工具：存在时点击卡片会在新标签页打开该 URL，不走站内路由
+	externalUrl?: string;
 }
 
 export const toolsData: Tool[] = [
@@ -91,7 +93,8 @@ export const toolsData: Tool[] = [
 		id: 'ip-info',
 		name: 'IP 信息查看',
 		icon: Globe,
-		url: '/tools/ip-info',
+		url: 'https://ipinfo.io/what-is-my-ip',
+		externalUrl: 'https://ipinfo.io/what-is-my-ip',
 		popular: true
 	}
 ];
