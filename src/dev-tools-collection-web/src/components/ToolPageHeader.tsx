@@ -10,19 +10,21 @@ const ToolPageHeader = ({ title }: ToolPageHeaderProps) => {
 	const { t } = useTranslation();
 
 	return (
-		<section className='from-primary/90 bg-gradient-to-r to-gray-700 py-4 text-white'>
-			<div className='container mx-auto flex flex-row items-center justify-between px-4 text-center'>
-				<div className='w-16'>
+		<section className='bg-background border-border/60 border-b py-5'>
+			<div className='container mx-auto flex flex-row items-center justify-between px-4'>
+				<div className='w-20'>
 					<Link
 						to='/'
-						className='flex items-center text-white transition-colors hover:text-gray-200'
+						className='text-muted-foreground hover:text-primary inline-flex items-center gap-1.5 transition-colors duration-200'
 					>
-						<Home size={24} className='mr-1' />
-						<span className='font-medium'>{t('common.home')}</span>
+						<Home size={20} />
+						<span className='text-sm font-medium'>{t('common.home')}</span>
 					</Link>
 				</div>
-				<h1 className='mb-2 text-3xl font-bold md:text-3xl'>{title}</h1>
-				<div className='w-16' />
+				<h1 className='text-foreground text-xl font-semibold md:text-2xl'>
+					{title}
+				</h1>
+				<div className='w-20' />
 			</div>
 		</section>
 	);
