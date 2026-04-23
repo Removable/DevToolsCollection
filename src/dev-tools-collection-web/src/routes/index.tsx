@@ -24,27 +24,38 @@ function Index() {
 	return (
 		<div className='flex h-full w-full flex-col'>
 			<main className='h-20 w-full flex-grow'>
-				<section className='from-primary/90 bg-gradient-to-r to-gray-700 py-8 text-white'>
-					<div className='container mx-auto px-4 text-center'>
-						<div className='mb-2 flex flex-row items-end justify-center gap-5'>
+				<section className='relative overflow-hidden bg-[oklch(0.97_0.03_250)] py-16 md:py-20 dark:bg-[oklch(0.2_0.04_260)]'>
+					{/* 柔和光晕 blob —— 增强明快感但保持扁平 */}
+					<div
+						aria-hidden='true'
+						className='pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-blue-400/30 blur-3xl dark:bg-blue-500/15'
+					/>
+					<div
+						aria-hidden='true'
+						className='pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-cyan-400/25 blur-3xl dark:bg-cyan-500/10'
+					/>
+
+					<div className='relative container mx-auto px-4 text-center'>
+						<div className='mb-3 flex flex-row items-center justify-center gap-4'>
 							<img src='/icon.svg' className='size-12' alt='icon-image' />
-							<h1 className='font-mono text-3xl font-bold tracking-tight md:text-4xl'>
+							<h1 className='text-foreground text-3xl font-semibold tracking-tight md:text-4xl'>
 								{t('common.toolbox')}
 							</h1>
 						</div>
-						<div className='mt-6'>
-							<SearchBar onSearchResults={handleSearchResults} />
-						</div>
+						<p className='text-muted-foreground mb-8 text-sm md:text-base'>
+							{t('common.tagline')}
+						</p>
+						<SearchBar onSearchResults={handleSearchResults} />
 					</div>
 				</section>
 
-				<section className='container mx-auto px-4 py-8'>
+				<section className='container mx-auto px-4 py-10'>
 					{searchResults.length > 0 ? (
 						<div>
-							<h2 className='mb-4 text-2xl font-bold'>
+							<h2 className='text-foreground mb-5 text-2xl font-semibold'>
 								{t('common.searchResults')}
 							</h2>
-							<div className='grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5'>
+							<div className='grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5'>
 								{searchResults.map(tool => (
 									<ToolCard key={tool.id} tool={tool} />
 								))}
@@ -52,10 +63,10 @@ function Index() {
 						</div>
 					) : (
 						<div>
-							<h2 className='mb-4 text-2xl font-bold'>
+							<h2 className='text-foreground mb-5 text-2xl font-semibold'>
 								{t('common.allTools')}
 							</h2>
-							<div className='grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5'>
+							<div className='grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5'>
 								{toolsData.map(tool => (
 									<ToolCard key={tool.id} tool={tool} />
 								))}
