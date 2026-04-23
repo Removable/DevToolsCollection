@@ -1,4 +1,5 @@
 import { Card, CardContent } from '@/components/ui/card';
+import { cn } from '@/lib/utils';
 import type { Tool, ToolColor } from '../data/tools';
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
@@ -99,7 +100,12 @@ const ToolCard = ({ tool }: ToolCardProps) => {
 
 	const cardContent = (
 		<Card
-			className={`group bg-card border-border/60 relative h-full rounded-2xl border transition-all duration-200 group-hover:-translate-y-0.5 group-hover:shadow-lg ${palette.hoverBorder} ${palette.hoverShadow}`}
+			className={cn(
+				'bg-card border-border/60 relative h-full rounded-2xl border transition-all duration-200',
+				'group-hover:-translate-y-0.5 group-hover:shadow-lg',
+				palette.hoverBorder,
+				palette.hoverShadow
+			)}
 		>
 			{isExternal && (
 				<ExternalLink
