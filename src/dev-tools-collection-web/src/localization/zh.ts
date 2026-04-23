@@ -2,6 +2,7 @@ export default {
 	common: {
 		toolbox: '在线工具箱',
 		description: '提供各种实用工具，提高您的工作效率',
+		tagline: '10+ 开发者日常工具，开箱即用，无需安装',
 		searchResults: '搜索结果',
 		allTools: '所有工具',
 		tool: '工具',
