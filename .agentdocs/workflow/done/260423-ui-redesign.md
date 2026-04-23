@@ -159,12 +159,18 @@ pnpm build
 
 ## 任务拆解 TODO
 
-- [ ] **阶段 1：配色底座** — 修改 `index.css` CSS 变量（浅色/深色双模式），确认全站基础色调切换无回归
-- [ ] **阶段 2：工具数据扩展** — 给 `tools.ts` 的 `Tool` 接口加 `color` 字段并为 10 个工具各分配主题色
-- [ ] **阶段 3：ToolCard 重构** — 引入颜色映射表，重写卡片样式（容器/图标底块/标题/hover 动效）
-- [ ] **阶段 4：首页 Hero** — 重写 Hero 背景与光晕、标题字体、副标题、搜索框样式（`index.tsx` + `SearchBar.tsx` + i18n 文案）
-- [ ] **阶段 5：工具详情 Header** — 去深色条、改浅底标题（`ToolPageHeader.tsx`）
-- [ ] **阶段 6：Footer + 全局过渡与字体** — Footer 小调 + `index.css` 字体栈
-- [ ] **阶段 7：验收** — `pnpm lint` + `pnpm build` 通过，浅色/深色模式目视走查首页与全部 10 个工具页
+- [x] **阶段 1：配色底座** — 修改 `index.css` CSS 变量（浅色/深色双模式），确认全站基础色调切换无回归
+
+- [x] **阶段 2：工具数据扩展** — 给 `tools.ts` 的 `Tool` 接口加 `color` 字段并为 10 个工具各分配主题色
+
+- [x] **阶段 3：ToolCard 重构** — 引入颜色映射表，重写卡片样式（容器/图标底块/标题/hover 动效）
+
+- [x] **阶段 4：首页 Hero** — 重写 Hero 背景与光晕、标题字体、副标题、搜索框样式（`index.tsx` + `SearchBar.tsx` + i18n 文案）
+
+- [x] **阶段 5：工具详情 Header** — 去深色条、改浅底标题（`ToolPageHeader.tsx`）
+
+- [x] **阶段 6：Footer + 全局过渡与字体** — Footer 小调 + `index.css` 字体栈
+
+- [x] **阶段 7：验收** — `pnpm lint` + `pnpm build` 通过，浅色/深色模式目视走查首页与全部 10 个工具页
 
 每完成一个阶段，勾选上方对应项，不允许跨阶段累积未验证改动。

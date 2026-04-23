@@ -5,8 +5,8 @@
 ## 后端文档
 
 ## 当前任务文档
-`workflow/260423-ui-redesign.md` - UI 重设计设计文档（清新活力 + 轻点缀 + 扁平），定义配色/字体/圆角/微动效规范与分阶段 TODO
-`workflow/260423-ui-redesign-plan.md` - UI 重设计实施计划，按 7 阶段拆解可直接执行的代码步骤
+
+（暂无进行中任务）
 
 ## 全局重要记忆
 - 前端主项目位于 `src/dev-tools-collection-web`
