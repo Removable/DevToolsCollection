@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useCallback, useRef, useState, useEffect } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import ToolPageLayout from '@/components/ToolPageLayout.tsx';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card.tsx';
@@ -101,6 +101,31 @@ function formatCSS(css: string): string {
 	return formatted;
 }
 
+// 确保 HTML 字符串带有 UTF-8 charset 声明
+function ensureCharset(html: string): string {
+	if (
+		html.includes('<meta charset="utf-8"') ||
+		html.includes('<meta charset="UTF-8"') ||
+		html.includes('charset=utf-8') ||
+		html.includes('charset=UTF-8')
+	) {
+		return html;
+	}
+	if (html.includes('<head>')) {
+		return html.replace('<head>', '<head>\n  <meta charset="UTF-8">');
+	}
+	if (html.includes('<html>')) {
+		return html.replace(
+			'<html>',
+			'<html>\n<head>\n  <meta charset="UTF-8">\n</head>'
+		);
+	}
+	return (
+		'<!DOCTYPE html>\n<html>\n<head>\n  <meta charset="UTF-8">\n</head>\n' +
+		html
+	);
+}
+
 function RouteComponent() {
 	const { t } = useTranslation();
 	const editorRef = useRef<ReactCodeMirrorRef>(null);
@@ -147,58 +172,10 @@ function RouteComponent() {
 </html>`;
 	});
 
-	// Create a safe HTML preview
-	const [previewSrc, setPreviewSrc] = useState<string>('');
-
-	// Update preview content
-	const updatePreview = useCallback((htmlCode: string) => {
-		// Ensure HTML contains correct charset declaration
-		let processedHtml = htmlCode;
-
-		// Check if charset declaration already exists
-		if (
-			!processedHtml.includes('<meta charset="utf-8"') &&
-			!processedHtml.includes('<meta charset="UTF-8"') &&
-			!processedHtml.includes('charset=utf-8') &&
-			!processedHtml.includes('charset=UTF-8')
-		) {
-			// Add charset declaration to head tag
-			if (processedHtml.includes('<head>')) {
-				processedHtml = processedHtml.replace(
-					'<head>',
-					'<head>\n  <meta charset="UTF-8">'
-				);
-			} else if (processedHtml.includes('<html>')) {
-				// If no head tag but html tag exists, add head tag and charset declaration
-				processedHtml = processedHtml.replace(
-					'<html>',
-					'<html>\n<head>\n  <meta charset="UTF-8">\n</head>'
-				);
-			} else {
-				// If not even html tag exists, add complete declaration at the beginning
-				processedHtml =
-					'<!DOCTYPE html>\n<html>\n<head>\n  <meta charset="UTF-8">\n</head>\n' +
-					processedHtml;
-			}
-		}
-
-		// Create a Blob object to generate preview URL, specify MIME type and charset
-		const blob = new Blob([processedHtml], { type: 'text/html;charset=UTF-8' });
-		const url = URL.createObjectURL(blob);
-
-		// Update preview source
-		setPreviewSrc(url);
-
-		// Clean up previous URL
-		return () => {
-			URL.revokeObjectURL(url);
-		};
-	}, []);
-
-	// Update preview
-	useEffect(() => {
-		updatePreview(code);
-	}, [code, updatePreview]);
+	// 用于手动刷新触发 iframe 重新挂载
+	const [refreshKey, setRefreshKey] = useState(0);
+	// 直接派生预览 HTML，无需 Blob URL 与生命周期管理
+	const previewHtml = ensureCharset(code);
 
 	// Format code
 	const handleFormat = useCallback(() => {
@@ -250,9 +227,9 @@ function RouteComponent() {
 
 	// Refresh preview
 	const handleRefresh = useCallback(() => {
-		updatePreview(code);
+		setRefreshKey(k => k + 1);
 		toast.success(t('htmlPreview.previewRefreshed'));
-	}, [code, updatePreview, t]);
+	}, [t]);
 
 	// Configure CodeMirror extensions
 	const extensions = [
@@ -319,8 +296,9 @@ function RouteComponent() {
 						{/* Preview Area */}
 						<div className='bg-background flex w-full overflow-hidden rounded-md border'>
 							<iframe
+								key={refreshKey}
 								title='HTML Preview'
-								src={previewSrc}
+								srcDoc={previewHtml}
 								className='h-[600px] w-full border-0'
 								sandbox='allow-scripts'
 							/>
