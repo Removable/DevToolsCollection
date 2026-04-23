@@ -22,6 +22,20 @@ export const Route = createFileRoute('/tools/base64-codec')({
 	component: RouteComponent
 });
 
+// 分块将 Uint8Array 转为 Base64，避免 String.fromCharCode(...) 展开大数组触发栈溢出
+function uint8ArrayToBase64(bytes: Uint8Array): string {
+	const chunkSize = 0x8000; // 32KB
+	let binary = '';
+	for (let i = 0; i < bytes.length; i += chunkSize) {
+		const chunk = bytes.subarray(i, i + chunkSize);
+		binary += String.fromCharCode.apply(
+			null,
+			Array.from(chunk) as unknown as number[]
+		);
+	}
+	return btoa(binary);
+}
+
 function RouteComponent() {
 	const { t } = useTranslation();
 	const [inputText, setInputText] = useState<string>('');
@@ -53,7 +67,7 @@ function RouteComponent() {
 			const data = encoder.encode(inputText);
 
 			// Convert bytes to base64
-			let base64String = btoa(String.fromCharCode(...data));
+			let base64String = uint8ArrayToBase64(data);
 
 			// Make URL-safe if needed
 			if (urlSafe) {
@@ -175,13 +189,7 @@ function RouteComponent() {
 				const bytes = new Uint8Array(arrayBuffer);
 
 				// Convert bytes to base64 - using chunks to avoid call stack size exceeded
-				let binary = '';
-				const chunkSize = 1024;
-				for (let i = 0; i < bytes.length; i += chunkSize) {
-					const chunk = bytes.slice(i, i + chunkSize);
-					binary += String.fromCharCode.apply(null, Array.from(chunk));
-				}
-				let base64String = btoa(binary);
+				let base64String = uint8ArrayToBase64(bytes);
 
 				// Make URL-safe if needed
 				if (urlSafe) {
