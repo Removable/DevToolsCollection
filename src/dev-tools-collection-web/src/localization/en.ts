@@ -3,6 +3,7 @@ export default {
 		toolbox: 'Online Toolbox',
 		description:
 			'Provides various practical tools to improve your work efficiency',
+		tagline: '10+ developer tools, ready to use, no install required',
 		searchResults: 'Search Results',
 		allTools: 'All Tools',
 		tool: 'Tool',

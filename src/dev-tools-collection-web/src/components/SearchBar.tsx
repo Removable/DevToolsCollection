@@ -26,15 +26,15 @@ const SearchBar = ({ onSearchResults }: SearchBarProps) => {
 
 	return (
 		<div className='relative mx-auto w-full max-w-3xl'>
-			<div className='relative'>
+			<div className='group relative'>
 				<Search
-					className='text-muted-foreground absolute top-1/2 left-3 -translate-y-1/2 transform'
+					className='text-muted-foreground group-focus-within:text-primary pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 transform transition-colors duration-200'
 					size={20}
 				/>
 				<Input
 					type='text'
 					placeholder={t('common.searchPlaceholder')}
-					className='bg-background/80 w-full rounded-lg border py-6 pr-4 pl-10 shadow-sm backdrop-blur-sm'
+					className='bg-background border-border/60 focus-visible:border-primary focus-visible:ring-primary/20 shadow-primary/5 h-14 w-full rounded-2xl border py-6 pr-4 pl-12 text-base shadow-lg transition-all duration-200 focus-visible:ring-4'
 					value={query}
 					onChange={e => setQuery(e.target.value)}
 				/>

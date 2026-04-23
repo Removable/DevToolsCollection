@@ -14,12 +14,25 @@ import {
 import type { ForwardRefExoticComponent, RefAttributes } from 'react';
 import type { i18n as I18nInstance } from 'i18next';
 
+export type ToolColor =
+	| 'blue'
+	| 'amber'
+	| 'violet'
+	| 'cyan'
+	| 'indigo'
+	| 'pink'
+	| 'emerald'
+	| 'orange'
+	| 'fuchsia'
+	| 'sky';
+
 export interface Tool {
 	id: string;
 	icon: ForwardRefExoticComponent<
 		Omit<LucideProps, 'ref'> & RefAttributes<SVGSVGElement>
 	>;
 	url: string;
+	color: ToolColor;
 	popular?: boolean;
 	/** 外链工具：存在时点击卡片在新标签页打开该 URL，不走站内路由 */
 	externalUrl?: string;
@@ -30,54 +43,63 @@ export const toolsData: Tool[] = [
 		id: 'json-formatter',
 		icon: Braces,
 		url: '/tools/json-formatter',
+		color: 'blue',
 		popular: true
 	},
 	{
 		id: 'timestamp',
 		icon: Clock,
 		url: '/tools/timestamp',
+		color: 'amber',
 		popular: true
 	},
 	{
 		id: 'uuid-generator',
 		icon: RotateCcwKey,
 		url: '/tools/uuid-generator',
+		color: 'violet',
 		popular: true
 	},
 	{
 		id: 'base64-codec',
 		icon: Code,
 		url: '/tools/base64-codec',
+		color: 'cyan',
 		popular: true
 	},
 	{
 		id: 'url-codec',
 		icon: Link,
 		url: '/tools/url-codec',
+		color: 'indigo',
 		popular: true
 	},
 	{
 		id: 'qrcode-generator',
 		icon: QrCode,
 		url: '/tools/qrcode-generator',
+		color: 'pink',
 		popular: true
 	},
 	{
 		id: 'hash-encoder',
 		icon: Hash,
 		url: '/tools/hash-encoder',
+		color: 'emerald',
 		popular: true
 	},
 	{
 		id: 'html-preview',
 		icon: FileCode,
 		url: '/tools/html-preview',
+		color: 'orange',
 		popular: true
 	},
 	{
 		id: 'regex-tester',
 		icon: Regex,
 		url: '/tools/regex-tester',
+		color: 'fuchsia',
 		popular: true
 	},
 	{
@@ -85,6 +107,7 @@ export const toolsData: Tool[] = [
 		icon: Globe,
 		url: 'https://ipinfo.io/what-is-my-ip',
 		externalUrl: 'https://ipinfo.io/what-is-my-ip',
+		color: 'sky',
 		popular: true
 	}
 ];

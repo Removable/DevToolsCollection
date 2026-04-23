@@ -6,6 +6,8 @@
 
 ## 当前任务文档
 
+（暂无进行中任务）
+
 ## 全局重要记忆
 - 前端主项目位于 `src/dev-tools-collection-web`
 - 技术栈：React 19、TypeScript 5.9、Vite 7、TanStack Router、Tailwind CSS v4、shadcn/ui、i18next

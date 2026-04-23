@@ -7,7 +7,7 @@ const Footer = () => {
 	const currentYear = new Date().getFullYear();
 
 	return (
-		<footer className='bg-muted/40 text-muted-foreground flex w-screen flex-col items-center justify-between gap-2 border-t px-4 py-3 shadow-sm sm:h-20 sm:flex-row sm:py-0'>
+		<footer className='bg-background border-border/60 text-muted-foreground flex w-screen flex-col items-center justify-between gap-2 border-t px-4 py-3 sm:h-20 sm:flex-row sm:py-0'>
 			<div className='text-center'>
 				<span>{t('common.copyright', { year: currentYear })}</span>
 			</div>
