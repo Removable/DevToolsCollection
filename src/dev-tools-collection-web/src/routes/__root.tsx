@@ -7,7 +7,7 @@ export const Route = createRootRoute({
 		<>
 			<Outlet />
 			<Toaster />
-			<TanStackRouterDevtools />
+			{import.meta.env.DEV && <TanStackRouterDevtools />}
 		</>
 	)
 });
