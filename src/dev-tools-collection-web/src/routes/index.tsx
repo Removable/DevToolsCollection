@@ -37,7 +37,11 @@ function Index() {
 
 					<div className='relative container mx-auto px-4 text-center'>
 						<div className='mb-3 flex flex-row items-center justify-center gap-4'>
-							<img src='/icon.svg' className='size-12' alt='icon-image' />
+							<img
+								src='/icon.jpg'
+								className='size-12 rounded-lg'
+								alt='icon-image'
+							/>
 							<h1 className='text-foreground text-3xl font-semibold tracking-tight md:text-4xl'>
 								{t('common.toolbox')}
 							</h1>

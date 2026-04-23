@@ -1,0 +1,136 @@
+<svg width="1280" height="860" viewBox="0 0 1280 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="56" y1="24" x2="1208" y2="814" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7FBFF"/>
+      <stop offset="0.58" stop-color="#EFF7FF"/>
+      <stop offset="1" stop-color="#F7FBFF"/>
+    </linearGradient>
+    <linearGradient id="cardFill" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="panel1" x1="132" y1="205" x2="360" y2="505" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F0F9FF"/>
+      <stop offset="0.6" stop-color="#E0F2FE"/>
+      <stop offset="1" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <linearGradient id="panel2" x1="525" y1="205" x2="753" y2="505" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EEF6FF"/>
+      <stop offset="0.58" stop-color="#DCEBFF"/>
+      <stop offset="1" stop-color="#D8F3FF"/>
+    </linearGradient>
+    <linearGradient id="panel3" x1="918" y1="205" x2="1146" y2="505" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F9FF"/>
+      <stop offset="0.55" stop-color="#E5EEFF"/>
+      <stop offset="1" stop-color="#DCEFFF"/>
+    </linearGradient>
+    <filter id="shadow" x="42" y="126" width="1196" height="640" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="22"/>
+      <feGaussianBlur stdDeviation="28"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.0705882 0 0 0 0 0.141176 0 0 0 0 0.243137 0 0 0 0.12 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1_1"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1_1" result="shape"/>
+    </filter>
+    <filter id="blur" x="0" y="0" width="1280" height="860" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="860" rx="30" fill="url(#bg)"/>
+  <g filter="url(#blur)" opacity="0.65">
+    <circle cx="1118" cy="112" r="120" fill="#BFDBFE"/>
+    <circle cx="188" cy="710" r="124" fill="#A5F3FC"/>
+    <circle cx="978" cy="722" r="100" fill="#C7D2FE"/>
+  </g>
+
+  <text x="82" y="90" fill="#11263E" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="700">C Direction Variants</text>
+  <text x="82" y="128" fill="#5F738E" font-family="Segoe UI, Arial, sans-serif" font-size="19">Goal: make “developer mini tools” obvious while still fitting the site's light, rounded, modern homepage.</text>
+
+  <g filter="url(#shadow)">
+    <rect x="86" y="162" width="298" height="540" rx="30" fill="url(#cardFill)"/>
+    <rect x="479" y="162" width="298" height="540" rx="30" fill="url(#cardFill)"/>
+    <rect x="872" y="162" width="298" height="540" rx="30" fill="url(#cardFill)"/>
+  </g>
+
+  <g>
+    <text x="116" y="214" fill="#0284C7" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700">C1</text>
+    <text x="152" y="214" fill="#16314B" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700">Toolbox + &lt;/&gt;</text>
+    <text x="116" y="554" fill="#51667F" font-family="Segoe UI, Arial, sans-serif" font-size="17">最直接表达“开发工具箱”</text>
+    <text x="116" y="582" fill="#7A8CA2" font-family="Segoe UI, Arial, sans-serif" font-size="15">识别清晰，品牌语义最稳</text>
+  </g>
+
+  <g>
+    <text x="509" y="214" fill="#0F6CBD" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700">C2</text>
+    <text x="545" y="214" fill="#16314B" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700">Toolbox + Cursor</text>
+    <text x="509" y="554" fill="#51667F" font-family="Segoe UI, Arial, sans-serif" font-size="17">更轻、更数字化</text>
+    <text x="509" y="582" fill="#7A8CA2" font-family="Segoe UI, Arial, sans-serif" font-size="15">适合现代前端工具站气质</text>
+  </g>
+
+  <g>
+    <text x="902" y="214" fill="#4F46E5" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700">C3</text>
+    <text x="938" y="214" fill="#16314B" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700">Toolbox + Nodes</text>
+    <text x="902" y="554" fill="#51667F" font-family="Segoe UI, Arial, sans-serif" font-size="17">更像技术平台而非纯工具包</text>
+    <text x="902" y="582" fill="#7A8CA2" font-family="Segoe UI, Arial, sans-serif" font-size="15">品牌感强，但语义略抽象</text>
+  </g>
+
+  <g>
+    <rect x="132" y="246" width="206" height="206" rx="52" fill="url(#panel1)"/>
+    <path d="M178 317C178 302.641 189.641 291 204 291H266C280.359 291 292 302.641 292 317V333H178V317Z" fill="#0F5FDB"/>
+    <rect x="164" y="333" width="142" height="84" rx="26" fill="#2563EB"/>
+    <rect x="205" y="308" width="60" height="18" rx="9" fill="#DDF1FF"/>
+    <path d="M206 361L192 375L206 389" stroke="#EAF5FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M264 361L278 375L264 389" stroke="#EAF5FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M238 399L248 351" stroke="#7DD3FC" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <g>
+    <rect x="525" y="246" width="206" height="206" rx="52" fill="url(#panel2)"/>
+    <path d="M571 317C571 302.641 582.641 291 597 291H659C673.359 291 685 302.641 685 317V333H571V317Z" fill="#0B63B6"/>
+    <rect x="557" y="333" width="142" height="84" rx="26" fill="#1595E8"/>
+    <rect x="598" y="308" width="60" height="18" rx="9" fill="#E6F7FF"/>
+    <rect x="592" y="356" width="44" height="12" rx="6" fill="#EBFAFF"/>
+    <rect x="592" y="381" width="58" height="12" rx="6" fill="#D7F3FF"/>
+    <path d="M661 356V392" stroke="#F0FBFF" stroke-width="10" stroke-linecap="round"/>
+    <path d="M661 394L647 406" stroke="#F0FBFF" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <g>
+    <rect x="918" y="246" width="206" height="206" rx="52" fill="url(#panel3)"/>
+    <path d="M964 317C964 302.641 975.641 291 990 291H1052C1066.36 291 1078 302.641 1078 317V333H964V317Z" fill="#4F46E5"/>
+    <rect x="950" y="333" width="142" height="84" rx="26" fill="#60A5FA"/>
+    <rect x="991" y="308" width="60" height="18" rx="9" fill="#EEF3FF"/>
+    <path d="M989 390L1017 362" stroke="#EAF2FF" stroke-width="8" stroke-linecap="round"/>
+    <path d="M1018 362L1050 376" stroke="#EAF2FF" stroke-width="8" stroke-linecap="round"/>
+    <path d="M989 390L1046 395" stroke="#EAF2FF" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="989" cy="390" r="10" fill="#EEF3FF"/>
+    <circle cx="1018" cy="362" r="10" fill="#D8E6FF"/>
+    <circle cx="1050" cy="376" r="10" fill="#CFFAFE"/>
+    <circle cx="1046" cy="395" r="10" fill="#BFDBFE"/>
+  </g>
+
+  <g>
+    <rect x="116" y="612" width="106" height="20" rx="10" fill="#DCEEFF"/>
+    <text x="236" y="627" fill="#69819E" font-family="Segoe UI, Arial, sans-serif" font-size="14">推荐</text>
+    <text x="116" y="658" fill="#233B56" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600">优点</text>
+    <text x="116" y="685" fill="#6E8095" font-family="Segoe UI, Arial, sans-serif" font-size="15">开发属性最明确</text>
+    <text x="116" y="709" fill="#6E8095" font-family="Segoe UI, Arial, sans-serif" font-size="15">缩小到 favicon 仍好认</text>
+  </g>
+
+  <g>
+    <rect x="509" y="612" width="106" height="20" rx="10" fill="#E0F6FF"/>
+    <text x="509" y="658" fill="#233B56" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600">优点</text>
+    <text x="509" y="685" fill="#6E8095" font-family="Segoe UI, Arial, sans-serif" font-size="15">更轻盈，更贴近网页 UI</text>
+    <text x="509" y="709" fill="#6E8095" font-family="Segoe UI, Arial, sans-serif" font-size="15">没有传统工具感那么重</text>
+  </g>
+
+  <g>
+    <rect x="902" y="612" width="106" height="20" rx="10" fill="#E9E9FF"/>
+    <text x="902" y="658" fill="#233B56" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600">优点</text>
+    <text x="902" y="685" fill="#6E8095" font-family="Segoe UI, Arial, sans-serif" font-size="15">科技感和品牌感更强</text>
+    <text x="902" y="709" fill="#6E8095" font-family="Segoe UI, Arial, sans-serif" font-size="15">但不如 C1 那么一眼看懂</text>
+  </g>
+
+  <text x="82" y="794" fill="#4A617E" font-family="Segoe UI, Arial, sans-serif" font-size="18">Recommendation: C1. It most clearly says “developer mini tools” while staying simple enough for the homepage and favicon use.</text>
+</svg>
