@@ -9,21 +9,20 @@ interface SearchBarProps {
 }
 
 const SearchBar = ({ onSearchResults }: SearchBarProps) => {
-	const { t } = useTranslation();
+	const { t, i18n } = useTranslation();
 	const [query, setQuery] = useState<string>('');
 
 	useEffect(() => {
 		const delayDebounce = setTimeout(() => {
 			if (query) {
-				const results = searchTools(query);
-				onSearchResults(results);
+				onSearchResults(searchTools(query, i18n));
 			} else {
 				onSearchResults([]);
 			}
 		}, 300);
 
 		return () => clearTimeout(delayDebounce);
-	}, [query, onSearchResults]);
+	}, [query, onSearchResults, i18n]);
 
 	return (
 		<div className='relative mx-auto w-full max-w-3xl'>
@@ -35,7 +34,7 @@ const SearchBar = ({ onSearchResults }: SearchBarProps) => {
 				<Input
 					type='text'
 					placeholder={t('common.searchPlaceholder')}
-					className='bg-background/80 w-full rounded-lg border py-6 pr-4 pl-10 text-black shadow-sm backdrop-blur-sm focus-visible:ring-white'
+					className='bg-background/80 w-full rounded-lg border py-6 pr-4 pl-10 shadow-sm backdrop-blur-sm'
 					value={query}
 					onChange={e => setQuery(e.target.value)}
 				/>
