@@ -65,7 +65,7 @@ function RouteComponent() {
 	};
 
 	const copyTimestamp = () => {
-		navigator.clipboard.writeText(secondLevelTimestamp);
+		void navigator.clipboard.writeText(secondLevelTimestamp);
 		toast.success(t('timestampConverter.timestampCopied'));
 	};
 
@@ -187,7 +187,7 @@ function RouteComponent() {
 										variant='outline'
 										size='icon'
 										onClick={() => {
-											navigator.clipboard.writeText(
+											void navigator.clipboard.writeText(
 												convertedTimestamp.toString()
 											);
 											toast.success(t('timestampConverter.timestampCopied'));
@@ -260,7 +260,7 @@ function RouteComponent() {
 										variant='outline'
 										size='icon'
 										onClick={() => {
-											navigator.clipboard.writeText(convertedDate);
+											void navigator.clipboard.writeText(convertedDate);
 											toast.success(t('timestampConverter.dateCopied'));
 										}}
 										title={t('timestampConverter.copy')}

@@ -57,8 +57,7 @@ function RouteComponent() {
 				const dataUrl = await QRCode.toDataURL(str, options);
 				setQrCodeDataUrl(dataUrl);
 				toast.success(t('qrcodeGenerator.generateSuccess'));
-			} catch (error) {
-				console.error('QR code generation error:', error);
+			} catch {
 				toast.error(t('qrcodeGenerator.generateError'));
 			}
 		},
