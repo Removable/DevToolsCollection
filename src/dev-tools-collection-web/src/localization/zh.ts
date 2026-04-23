@@ -7,7 +7,12 @@ export default {
 		tool: '工具',
 		home: '首页',
 		copyright: '© {{year}} 工具箱. 保留所有权利。',
-		searchPlaceholder: '搜索工具，如：JSON 格式化、时间戳转换...'
+		searchPlaceholder: '搜索工具，如：JSON 格式化、时间戳转换...',
+		opensInNewTab: '在新标签页打开',
+		theme: '主题',
+		themeLight: '浅色',
+		themeDark: '深色',
+		themeSystem: '跟随系统'
 	},
 	tools: {
 		'json-formatter': 'JSON 格式化',
@@ -271,39 +276,5 @@ export default {
 		negatedCharSetDesc: '否定字符集，匹配不在括号内的任意一个字符',
 		charRangeDesc: '字符范围，匹配指定范围内的任意一个字符',
 		escapeDesc: '转义字符，用于匹配特殊字符本身'
-	},
-	ipInfo: {
-		title: 'IP 信息查看工具',
-		description: '查看 IP 地址的详细信息，包括 ASN、地理位置、公司信息等。',
-		inputIp: '输入 IP 地址',
-		ipPlaceholder: '例如: 8.8.8.8',
-		search: '查询',
-		searching: '查询中...',
-		searchMyIp: '查询本机IP',
-		// Information sections
-		basicInfo: '基本信息',
-		locationInfo: '位置信息',
-		privacyNetworkInfo: '隐私和网络信息',
-		// Basic information fields
-		ipAddress: 'IP 地址',
-		asn: 'ASN',
-		ipRange: 'IP 范围',
-		company: '公司',
-		asnType: 'ASN 类型',
-		abuseContact: '滥用联系方式',
-		// Location information fields
-		city: '城市',
-		state: '州/省',
-		country: '国家',
-		coordinates: '坐标',
-		localTime: '本地时间',
-		timezone: '时区',
-		// Privacy information fields
-		privateIp: '私密IP',
-		anycast: 'Anycast',
-		privateIpDesc: '此 IP 是否使用 VPN 或其他方法隐藏',
-		anycastDesc: '任播(Anycast)地址是多个系统共享的地址',
-		yes: '是',
-		no: '否'
 	}
 };
