@@ -1,10 +1,10 @@
 import type { ReactElement, ReactNode } from 'react';
 import Footer from '@/components/Footer.tsx';
 import ToolPageHeader from '@/components/ToolPageHeader.tsx';
-import { useDocumentTitle } from '@uidotdev/usehooks';
 import { useLocation } from '@tanstack/react-router';
 import { toolsData } from '@/data/tools.ts';
 import { useTranslation } from 'react-i18next';
+import { usePageMetadata } from '@/hooks/usePageMetadata';
 
 function ToolPageLayout(props: ToolPageLayoutProps): ReactElement {
 	const { children } = props;
@@ -14,7 +14,7 @@ function ToolPageLayout(props: ToolPageLayoutProps): ReactElement {
 	const toolId = toolsData.find(tool => tool.url === location.pathname)?.id;
 	const toolName = toolId ? t(`tools.${toolId}`) : t('common.tool');
 
-	useDocumentTitle(toolName);
+	usePageMetadata({ title: toolName });
 
 	return (
 		<div className='flex min-h-full w-full flex-col'>

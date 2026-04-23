@@ -1,36 +1,28 @@
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
-import { useEffect, useState } from 'react';
-import { useToggle } from '@uidotdev/usehooks';
+
+const LANG_LABELS: Record<string, string> = {
+	en: '中文',
+	zh: 'English'
+};
 
 const LanguageSwitcher = () => {
 	const { i18n } = useTranslation();
-	const [currentLanguage, setCurrentLanguage] = useState(i18n.language);
-	const [on, toggle] = useToggle(i18n.language === 'en');
+	const current = i18n.resolvedLanguage === 'en' ? 'en' : 'zh';
+	const next = current === 'en' ? 'zh' : 'en';
 
-	useEffect(() => {
-		setCurrentLanguage(i18n.language);
-	}, [i18n.language]);
-
-	useEffect(() => {
-		let newLanguage = 'zh';
-		if (on) {
-			newLanguage = 'en';
-		} else {
-			newLanguage = 'zh';
-		}
-
-		void i18n.changeLanguage(newLanguage);
-	}, [i18n, on]);
+	const handleClick = () => {
+		void i18n.changeLanguage(next);
+	};
 
 	return (
 		<Button
 			variant='ghost'
 			size='sm'
-			onClick={() => toggle()}
-			className='text-gray-500 hover:text-gray-700'
+			onClick={handleClick}
+			className='text-muted-foreground hover:text-foreground'
 		>
-			{currentLanguage === 'en' ? '中文' : 'English'}
+			{LANG_LABELS[current]}
 		</Button>
 	);
 };

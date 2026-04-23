@@ -1,10 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useEffect, useState } from 'react';
-import { getPopularTools, type Tool, toolsData } from '@/data/tools.ts';
+import { useState } from 'react';
+import { type Tool, toolsData } from '@/data/tools.ts';
 import SearchBar from '@/components/SearchBar.tsx';
 import ToolCard from '@/components/ToolCard.tsx';
 import Footer from '@/components/Footer.tsx';
 import { useTranslation } from 'react-i18next';
+import { usePageMetadata } from '@/hooks/usePageMetadata';
 
 export const Route = createFileRoute('/')({
 	component: Index
@@ -13,13 +14,8 @@ export const Route = createFileRoute('/')({
 function Index() {
 	const { t } = useTranslation();
 	const [searchResults, setSearchResults] = useState<Tool[]>([]);
-	const [, setPopularTools] = useState<Tool[]>([]);
 
-	useEffect(() => {
-		// Initialize popular tools data
-		const popular = getPopularTools();
-		setPopularTools(popular);
-	}, []);
+	usePageMetadata();
 
 	const handleSearchResults = (results: Tool[]) => {
 		setSearchResults(results);
@@ -42,9 +38,7 @@ function Index() {
 					</div>
 				</section>
 
-				{/* Tools Content */}
 				<section className='container mx-auto px-4 py-8'>
-					{/* Search Results */}
 					{searchResults.length > 0 ? (
 						<div>
 							<h2 className='mb-4 text-2xl font-bold'>

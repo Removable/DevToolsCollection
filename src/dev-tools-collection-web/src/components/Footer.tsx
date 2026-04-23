@@ -1,16 +1,20 @@
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from './LanguageSwitcher';
+import ThemeSwitcher from './ThemeSwitcher';
 
 const Footer = () => {
 	const { t } = useTranslation();
 	const currentYear = new Date().getFullYear();
 
 	return (
-		<footer className='flex h-20 w-screen flex-row items-center justify-between border-t bg-gray-50 px-4 shadow-sm'>
-			<div className='text-center text-gray-500'>
+		<footer className='bg-muted/40 text-muted-foreground flex w-screen flex-col items-center justify-between gap-2 border-t px-4 py-3 shadow-sm sm:h-20 sm:flex-row sm:py-0'>
+			<div className='text-center'>
 				<span>{t('common.copyright', { year: currentYear })}</span>
 			</div>
-			<LanguageSwitcher />
+			<div className='flex items-center gap-2'>
+				<ThemeSwitcher />
+				<LanguageSwitcher />
+			</div>
 		</footer>
 	);
 };

@@ -9,7 +9,12 @@ export default {
 		home: 'Home',
 		copyright: '© {{year}} Toolbox. All rights reserved.',
 		searchPlaceholder:
-			'Search tools, e.g.: JSON Formatter, Timestamp Converter...'
+			'Search tools, e.g.: JSON Formatter, Timestamp Converter...',
+		opensInNewTab: 'opens in a new tab',
+		theme: 'Theme',
+		themeLight: 'Light',
+		themeDark: 'Dark',
+		themeSystem: 'System'
 	},
 	tools: {
 		'json-formatter': 'JSON Formatter',
@@ -280,40 +285,5 @@ export default {
 		charRangeDesc:
 			'Character range, matches any one character in the specified range',
 		escapeDesc: 'Escape character, used to match special characters themselves'
-	},
-	ipInfo: {
-		title: 'IP Information Tool',
-		description:
-			'View detailed information about an IP address, including ASN, geolocation, company information, etc.',
-		inputIp: 'Enter IP Address',
-		ipPlaceholder: 'Example: 8.8.8.8',
-		search: 'Search',
-		searching: 'Searching...',
-		searchMyIp: 'Search My IP',
-		// Information sections
-		basicInfo: 'Basic Information',
-		locationInfo: 'Location Information',
-		privacyNetworkInfo: 'Privacy and Network Information',
-		// Basic information fields
-		ipAddress: 'IP Address',
-		asn: 'ASN',
-		ipRange: 'IP Range',
-		company: 'Company',
-		asnType: 'ASN Type',
-		abuseContact: 'Abuse Contact',
-		// Location information fields
-		city: 'City',
-		state: 'State/Province',
-		country: 'Country',
-		coordinates: 'Coordinates',
-		localTime: 'Local Time',
-		timezone: 'Timezone',
-		// Privacy information fields
-		privateIp: 'Private IP',
-		anycast: 'Anycast',
-		privateIpDesc: 'Whether this IP is using VPN or other methods to hide',
-		anycastDesc: 'Anycast address is an address shared by multiple systems',
-		yes: 'Yes',
-		no: 'No'
 	}
 };
